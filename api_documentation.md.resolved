@@ -1,0 +1,121 @@
+# Vyommer Backend API Documentation
+
+This document outlines the Backend-for-Frontend (BFF) API endpoints that power the Vyommer mobile application. The backend is built with FastAPI, providing high-performance, asynchronous endpoints that aggregate data from multiple external sources (Open-Meteo, USGS, Skyfield).
+
+## Base URL
+When running locally via Docker Compose:
+`http://localhost:8000`
+
+## Built-in Swagger UI (Interactive Docs)
+> [!TIP]
+> FastAPI automatically generates interactive API documentation. You can test all endpoints directly from your browser!
+> 
+> **URL:** [http://localhost:8000/docs](http://localhost:8000/docs)
+
+---
+
+## Endpoints
+
+All screen endpoints require `lat` and `lon` query parameters to provide hyper-local environmental data.
+
+### 1. Dashboard API
+Aggregates 7-day weather forecasting, current air quality, active emergency alerts, and celestial events.
+
+- **URL:** `/api/v1/screen/dashboard`
+- **Method:** `GET`
+- **Parameters:**
+  - `lat` (float, required): Latitude (-90 to 90)
+  - `lon` (float, required): Longitude (-180 to 180)
+
+**Sample Request (cURL):**
+```bash
+curl -s "http://localhost:8000/api/v1/screen/dashboard?lat=28.6139&lon=77.2090" | python3 -m json.tool
+```
+
+**Response Highlights:**
+- `weather.hourly`: 168 hours (7 days) of temperature, humidity, wind, and WMO weather codes.
+- `weather.daily`: 7 days of min/max temperatures and general weather conditions.
+- `aqi`: Current Air Quality Index, category (e.g., "Hazardous"), and PM2.5/PM10 levels.
+- `celestial_events`: Sun/Moon rise/set times, phase, and current positions.
+
+---
+
+### 2. Earth Science API
+Aggregates recent nearby seismic activity and current air quality/UV metrics.
+
+- **URL:** `/api/v1/screen/earth`
+- **Method:** `GET`
+- **Parameters:**
+  - `lat` (float, required): Latitude (-90 to 90)
+  - `lon` (float, required): Longitude (-180 to 180)
+
+**Sample Request (cURL):**
+```bash
+curl -s "http://localhost:8000/api/v1/screen/earth?lat=28.6139&lon=77.2090" | python3 -m json.tool
+```
+
+**Response Highlights:**
+- `earthquakes`: List of M2.5+ earthquakes within 500km, sorted by distance. Includes magnitude, depth, and tsunami warnings.
+- `aqi`: Current Air Quality Index.
+- `uv_index`: Current UV index value.
+
+---
+
+### 3. Farm Advisory API
+Aggregates soil conditions and provides rule-based agricultural advisories.
+
+- **URL:** `/api/v1/screen/farm`
+- **Method:** `GET`
+- **Parameters:**
+  - `lat` (float, required): Latitude (-90 to 90)
+  - `lon` (float, required): Longitude (-180 to 180)
+
+**Sample Request (cURL):**
+```bash
+curl -s "http://localhost:8000/api/v1/screen/farm?lat=28.6139&lon=77.2090" | python3 -m json.tool
+```
+
+**Response Highlights:**
+- `metrics.soil_moisture_percent`: Current topsoil moisture.
+- `metrics.soil_temperature_c`: Current surface soil temperature.
+- `metrics.crop_advisories`: Automated alerts for conditions like frost risk, heavy rain, high UV, or low soil moisture.
+
+---
+
+### 4. Health Check
+Verifies that the backend service and database connections are operational.
+
+- **URL:** `/health`
+- **Method:** `GET`
+
+**Sample Request (cURL):**
+```bash
+curl -s "http://localhost:8000/health"
+```
+
+---
+
+## How to Test the API
+
+### Method 1: Using the Interactive Swagger UI (Recommended)
+1. Ensure your backend is running (`docker-compose up --build`).
+2. Open your web browser and navigate to: [http://localhost:8000/docs](http://localhost:8000/docs)
+3. Click on any endpoint (e.g., `GET /api/v1/screen/dashboard`).
+4. Click the **"Try it out"** button.
+5. Enter latitude (`28.6139`) and longitude (`77.2090`) for New Delhi (or your own coordinates).
+6. Click **"Execute"**. The UI will display the request cURL, response body, and headers.
+
+### Method 2: Using the Terminal
+You can use the provided `test_api.py` script to test specific endpoints, or use `curl` commands directly.
+
+To test New Delhi's Earth Science data:
+```bash
+curl -s "http://localhost:8000/api/v1/screen/earth?lat=28.6139&lon=77.2090" | jq
+```
+*(Note: use `| python3 -m json.tool` if you don't have `jq` installed).*
+
+### Method 3: Testing from the Mobile App
+The mobile app handles API requests through `apps/mobile/services/api.ts`.
+1. Make sure your phone/emulator is on the same network as your computer.
+2. The app uses `expo-constants` to automatically determine your computer's local IP address and route traffic to port `8000`.
+3. Check the mobile terminal logs (`npm run dev:mobile`) for any network fetch warnings. If the backend is unreachable, the app will automatically fall back to `AsyncStorage` cached data.

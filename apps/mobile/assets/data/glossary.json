@@ -1,0 +1,86 @@
+{
+  "bortle_scale": {
+    "title": "Bortle Scale",
+    "description": "Measures light pollution of the night sky. Lower is better for stargazing.",
+    "used_in": "Astro tab - Light Pollution Status",
+    "levels": [
+      { "level": 1, "label": "Excellent Dark Sky", "description": "Zodiacal light, gegenschein, zodiacal band visible. Milky Way casts shadows.", "color": "#000033" },
+      { "level": 2, "label": "Typical Dark Sky", "description": "Airglow may be visible. Milky Way highly structured.", "color": "#001144" },
+      { "level": 3, "label": "Rural Sky", "description": "Some light pollution at horizon. Milky Way still appears complex.", "color": "#002255" },
+      { "level": 4, "label": "Rural-Suburban Transition", "description": "Light domes visible over cities. Milky Way visible but lacks detail.", "color": "#003366" },
+      { "level": 5, "label": "Suburban Sky", "description": "Milky Way weak or invisible near horizon. Clouds brighter than sky.", "color": "#225588" },
+      { "level": 6, "label": "Bright Suburban Sky", "description": "Milky Way only visible overhead. Sky within 35° of horizon glows grayish white.", "color": "#4477aa" },
+      { "level": 7, "label": "Suburban-Urban Transition", "description": "Entire sky has grayish-white tint. Strong light sources in all directions.", "color": "#6699bb" },
+      { "level": 8, "label": "City Sky", "description": "Sky glows white or orange. Only Moon, planets, and brightest stars visible.", "color": "#88aacc" },
+      { "level": 9, "label": "Inner-City Sky", "description": "Only Moon and planets visible. Many constellations unrecognizable.", "color": "#aabbdd" }
+    ]
+  },
+  "antoniadi_scale": {
+    "title": "Antoniadi Scale",
+    "description": "Measures astronomical seeing — the stability of the atmosphere for telescope observation.",
+    "used_in": "Astro tab - Seeing Conditions",
+    "levels": [
+      { "level": "I", "label": "Perfect", "description": "Perfectly steady image without any distortion. Extremely rare.", "color": "#22c55e" },
+      { "level": "II", "label": "Good", "description": "Slight undulations with moments of calm. Good for planetary observation.", "color": "#84cc16" },
+      { "level": "III", "label": "Moderate", "description": "Noticeable tremors. Moments of calm interspersed. Useful for bright objects.", "color": "#eab308" },
+      { "level": "IV", "label": "Poor", "description": "Constant troublesome undulations. Only low-power useful.", "color": "#f97316" },
+      { "level": "V", "label": "Very Poor", "description": "Severely disturbed images. Telescope barely usable.", "color": "#ef4444" }
+    ]
+  },
+  "wmo_weather_codes": {
+    "title": "WMO Weather Codes",
+    "description": "Standard numeric codes used by the World Meteorological Organization to classify weather conditions.",
+    "used_in": "Dashboard - Weather icons and descriptions",
+    "levels": [
+      { "level": "0", "label": "Clear Sky", "description": "No clouds at all. Excellent visibility." },
+      { "level": "1-3", "label": "Partly Cloudy", "description": "Mainly clear (1), partly cloudy (2), or overcast (3)." },
+      { "level": "45-48", "label": "Fog", "description": "General fog (45) or depositing rime fog (48)." },
+      { "level": "51-55", "label": "Drizzle", "description": "Light (51), moderate (53), or dense (55) drizzle." },
+      { "level": "61-65", "label": "Rain", "description": "Slight (61), moderate (63), or heavy (65) rain." },
+      { "level": "71-75", "label": "Snowfall", "description": "Slight (71), moderate (73), or heavy (75) snow." },
+      { "level": "80-82", "label": "Rain Showers", "description": "Slight (80), moderate (81), or violent (82) showers." },
+      { "level": "95-99", "label": "Thunderstorm", "description": "Thunderstorm (95), with slight hail (96), or with heavy hail (99)." }
+    ]
+  },
+  "magnitude_scales": {
+    "title": "Earthquake Magnitude Scales",
+    "description": "Different scales used to measure earthquake intensity and energy.",
+    "used_in": "Earth tab - Seismic Activity",
+    "levels": [
+      { "level": "< 2.0", "label": "Micro", "description": "Not felt by people. Detected only by seismometers. ~8,000/day globally.", "color": "#22c55e" },
+      { "level": "2.0-3.9", "label": "Minor", "description": "Often felt but rarely causes damage. ~49,000/year globally.", "color": "#84cc16" },
+      { "level": "4.0-4.9", "label": "Light", "description": "Noticeable shaking. No significant damage. ~6,200/year.", "color": "#eab308" },
+      { "level": "5.0-5.9", "label": "Moderate", "description": "Can cause damage to poorly constructed buildings. ~800/year.", "color": "#f97316" },
+      { "level": "6.0-6.9", "label": "Strong", "description": "Can cause severe damage in populated areas. ~120/year.", "color": "#ef4444" },
+      { "level": "7.0-7.9", "label": "Major", "description": "Serious damage over large areas. ~18/year.", "color": "#dc2626" },
+      { "level": "≥ 8.0", "label": "Great", "description": "Can cause destruction across several hundred km. ~1/year.", "color": "#7f1d1d" }
+    ]
+  },
+  "beaufort_scale": {
+    "title": "Beaufort Wind Scale",
+    "description": "Empirical scale relating wind speed to observed conditions at sea or on land.",
+    "used_in": "Dashboard - Wind Speed",
+    "levels": [
+      { "level": "0", "label": "Calm", "description": "< 1 km/h. Smoke rises vertically.", "color": "#22c55e" },
+      { "level": "1-3", "label": "Light", "description": "1-19 km/h. Leaves rustle, light flags extend.", "color": "#84cc16" },
+      { "level": "4-5", "label": "Moderate", "description": "20-38 km/h. Small trees sway, whitecaps form.", "color": "#eab308" },
+      { "level": "6-7", "label": "Strong", "description": "39-61 km/h. Large branches move, walking is difficult.", "color": "#f97316" },
+      { "level": "8-9", "label": "Gale", "description": "62-88 km/h. Twigs break off trees, structural damage possible.", "color": "#ef4444" },
+      { "level": "10-11", "label": "Storm", "description": "89-117 km/h. Trees uprooted, considerable structural damage.", "color": "#dc2626" },
+      { "level": "12", "label": "Hurricane Force", "description": "> 118 km/h. Widespread devastation.", "color": "#7f1d1d" }
+    ]
+  },
+  "aqi_scale": {
+    "title": "Air Quality Index (AQI)",
+    "description": "Standard index for reporting daily air quality. Higher values mean more pollution.",
+    "used_in": "Dashboard & Earth tab - Air Quality",
+    "levels": [
+      { "level": "0-50", "label": "Good", "description": "Air quality is satisfactory. No health risk.", "color": "#22c55e" },
+      { "level": "51-100", "label": "Moderate", "description": "Acceptable. Some risk for sensitive individuals.", "color": "#eab308" },
+      { "level": "101-150", "label": "Unhealthy for Sensitive Groups", "description": "Sensitive groups may experience health effects.", "color": "#f97316" },
+      { "level": "151-200", "label": "Unhealthy", "description": "Everyone may begin to experience health effects.", "color": "#ef4444" },
+      { "level": "201-300", "label": "Very Unhealthy", "description": "Health alert: everyone may experience serious effects.", "color": "#a855f7" },
+      { "level": "301-500", "label": "Hazardous", "description": "Emergency conditions. Everyone should avoid outdoor activity.", "color": "#7f1d1d" }
+    ]
+  }
+}

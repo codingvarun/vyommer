@@ -1,0 +1,13 @@
+{
+  "extraPaths": [
+    "../../packages/shared-types"
+  ],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [
+        "../../packages/shared-types"
+      ]
+    }
+  ]
+}

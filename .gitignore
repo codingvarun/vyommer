@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Build outputs
+dist/
+build/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Turbo
+.turbo/
+
+# Python
+*.egg
+.eggs/
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Expo/React Native
+apps/mobile/.expo/
+apps/mobile/ios/
+apps/mobile/android/
+
+# Docker
+docker-compose.override.yml
+
+# Misc
+*.log

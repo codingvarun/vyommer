@@ -1,0 +1,98 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: vyommer-db
+    environment:
+      POSTGRES_DB: vyommer
+      POSTGRES_USER: vyommer
+      POSTGRES_PASSWORD: vyommer
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vyommer"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: vyommer-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: vyommer-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - ./apps/backend/.env
+    volumes:
+      - ./apps/backend:/app
+      - ./packages/shared-types:/shared-types
+    environment:
+      DATABASE_URL: postgresql+asyncpg://vyommer:vyommer@postgres:5432/vyommer
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /shared-types
+    command: uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+  worker:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: vyommer-worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - ./apps/backend/.env
+    volumes:
+      - ./apps/backend:/app
+      - ./packages/shared-types:/shared-types
+    environment:
+      DATABASE_URL: postgresql+asyncpg://vyommer:vyommer@postgres:5432/vyommer
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /shared-types
+    command: celery -A app.worker.celery_app worker --loglevel=info
+
+  scheduler:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: vyommer-scheduler
+    depends_on:
+      redis:
+        condition: service_healthy
+    env_file:
+      - ./apps/backend/.env
+    volumes:
+      - ./apps/backend:/app
+      - ./packages/shared-types:/shared-types
+    environment:
+      DATABASE_URL: postgresql+asyncpg://vyommer:vyommer@postgres:5432/vyommer
+      REDIS_URL: redis://redis:6379/0
+      PYTHONPATH: /shared-types
+    command: celery -A app.worker.celery_app beat --loglevel=info
+
+volumes:
+  pgdata:
+  redisdata:
+

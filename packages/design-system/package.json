@@ -1,0 +1,17 @@
+{
+  "name": "@vyommer/design-system",
+  "version": "0.1.0",
+  "description": "Vyommer shared design tokens and React Native ThemeProvider",
+  "main": "index.ts",
+  "types": "index.ts",
+  "private": true,
+  "scripts": {
+    "lint": "echo 'No lint configured for design-system'",
+    "test": "echo 'No tests configured for design-system'",
+    "build": "echo 'Design system is consumed as source'"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-native": "*"
+  }
+}
